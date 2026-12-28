@@ -1,0 +1,15 @@
+.env
+.DS_Store
+*.db
+*.db-journal
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.claude/
+CLAUDE.md
+dist/
+build/
+*.egg-info/
+recordings/

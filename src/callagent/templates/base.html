@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Calls{% endblock %}</title>
+<style>
+  :root {
+    --bg: #0e1116; --panel: #161b22; --line: #262c36;
+    --ink: #e6edf3; --dim: #8b949e;
+    --u5: #f85149; --u4: #f0883e; --u3: #d29922; --u2: #3fb950; --u1: #6e7681;
+    --accent: #58a6ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  header {
+    padding: 16px 20px; border-bottom: 1px solid var(--line);
+    display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  header .sub { color: var(--dim); font-size: 13px; }
+  main { max-width: 900px; margin: 0 auto; padding: 20px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .07em;
+       color: var(--dim); margin: 28px 0 10px; font-weight: 600; }
+  h2:first-child { margin-top: 0; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 10px;
+    border-left: 3px solid var(--u1);
+  }
+  .card.u5 { border-left-color: var(--u5); }
+  .card.u4 { border-left-color: var(--u4); }
+  .card.u3 { border-left-color: var(--u3); }
+  .card.u2 { border-left-color: var(--u2); }
+  .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .who { font-weight: 600; }
+  .meta { color: var(--dim); font-size: 12.5px; white-space: nowrap; }
+  .summary { margin: 7px 0 0; color: #c9d1d9; font-size: 14px; }
+  .tags { margin-top: 9px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    font-size: 11px; padding: 2px 8px; border-radius: 20px;
+    background: #21262d; color: var(--dim); border: 1px solid var(--line);
+  }
+  .tag.hot { background: #3d1114; color: #ff9d95; border-color: #6e2329; }
+  .stats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .stat { background: var(--panel); border: 1px solid var(--line);
+          border-radius: 8px; padding: 8px 12px; font-size: 13px; }
+  .stat b { font-size: 17px; display: block; }
+  .empty { color: var(--dim); font-style: italic; padding: 8px 0; }
+  .turn { margin-bottom: 12px; }
+  .turn .role { font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
+                color: var(--dim); }
+  .turn.assistant .role { color: var(--accent); }
+  .back { font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td { padding: 6px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+  td.k { color: var(--dim); width: 150px; }
+  .call-btn {
+    display: inline-block; margin-top: 10px; padding: 8px 16px;
+    background: #238636; color: #fff; border-radius: 7px; font-weight: 600; font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="/" style="color:inherit">Call log</a></h1>
+  <span class="sub">{% block subtitle %}{% endblock %}</span>
+</header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

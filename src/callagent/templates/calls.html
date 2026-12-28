@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Calls{% endblock %}
+{% block subtitle %}answered for {{ owner }}{% endblock %}
+
+{% macro card(c) %}
+<div class="card u{{ c.urgency or 1 }}">
+  <div class="row">
+    <span class="who">
+      <a href="/calls/{{ c.id }}">{{ c.caller_name or "Unknown caller" }}</a>
+      {%- if c.caller_company %} <span class="meta">· {{ c.caller_company }}</span>{% endif %}
+    </span>
+    <span class="meta">{{ c.started_at.strftime("%d %b, %H:%M") }}</span>
+  </div>
+  <div class="meta">{{ c.from_number | pretty_phone }}{% if c.duration_seconds %} · {{ c.duration_seconds }}s{% endif %}</div>
+  <p class="summary">{{ c.summary or "Not triaged." }}</p>
+  <div class="tags">
+    <span class="tag{% if (c.urgency or 0) >= 4 %} hot{% endif %}">urgency {{ c.urgency or "?" }}</span>
+    <span class="tag">{{ (c.category.value if c.category else "unclear") | replace("_", " ") }}</span>
+    {% if c.callback_required %}<span class="tag">callback{% if c.callback_window %}: {{ c.callback_window }}{% endif %}</span>{% endif %}
+    <span class="tag">{{ c.status.value if c.status else "new" }}</span>
+  </div>
+</div>
+{% endmacro %}
+
+{% block content %}
+<div class="stats">
+  <div class="stat"><b>{{ calls | length }}</b>last 30 days</div>
+  <div class="stat"><b>{{ callbacks | length }}</b>need a callback</div>
+  {% for name, n in counts.items() %}
+  <div class="stat"><b>{{ n }}</b>{{ name | replace("_", " ") }}</div>
+  {% endfor %}
+</div>
+
+<h2>Waiting on you</h2>
+{% if callbacks %}{% for c in callbacks %}{{ card(c) }}{% endfor %}
+{% else %}<p class="empty">Nothing waiting.</p>{% endif %}
+
+<h2>Everything ({{ calls | length }})</h2>
+{% if calls %}{% for c in calls %}{{ card(c) }}{% endfor %}
+{% else %}<p class="empty">No calls yet.</p>{% endif %}
+{% endblock %}

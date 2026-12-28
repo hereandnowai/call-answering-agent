@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ call.caller_name or call.from_number }}{% endblock %}
+{% block subtitle %}<a class="back" href="/">← all calls</a>{% endblock %}
+
+{% block content %}
+<h2>{{ call.caller_name or "Unknown caller" }}{% if call.caller_company %} · {{ call.caller_company }}{% endif %}</h2>
+
+<div class="card u{{ call.urgency or 1 }}">
+  <p class="summary" style="margin-top:0">{{ call.summary or "Not triaged." }}</p>
+  {% if call.callback_required %}
+    <a class="call-btn" href="tel:{{ call.callback_number or call.from_number }}">
+      Call {{ (call.callback_number or call.from_number) | pretty_phone }}
+    </a>
+  {% endif %}
+</div>
+
+<h2>Details</h2>
+<table>
+  <tr><td class="k">From</td><td>{{ call.from_number | pretty_phone }}</td></tr>
+  <tr><td class="k">Dialled</td><td>{{ (call.owner_number or "—") | pretty_phone }}</td></tr>
+  <tr><td class="k">When</td><td>{{ call.started_at.strftime("%d %b %Y, %H:%M") }}</td></tr>
+  <tr><td class="k">Duration</td><td>{{ call.duration_seconds or 0 }} seconds</td></tr>
+  <tr><td class="k">Category</td><td>{{ (call.category.value if call.category else "unclear") | replace("_", " ") }}</td></tr>
+  <tr><td class="k">Urgency</td><td>{{ call.urgency or "—" }} / 5</td></tr>
+  <tr><td class="k">Wants</td><td>{{ call.intent or "—" }}</td></tr>
+  {% if call.callback_window %}<tr><td class="k">Reach them</td><td>{{ call.callback_window }}</td></tr>{% endif %}
+  {% if contact %}<tr><td class="k">History</td><td>{{ contact.call_count }} call(s) from this number</td></tr>{% endif %}
+  {% for k, v in (call.key_details or {}).items() %}
+  <tr><td class="k">{{ k | replace("_", " ") }}</td><td>{{ v }}</td></tr>
+  {% endfor %}
+  {% if call.triage_error %}<tr><td class="k">Triage error</td><td>{{ call.triage_error }}</td></tr>{% endif %}
+</table>
+
+<h2>Transcript</h2>
+{% if call.transcript %}
+  {% for turn in call.transcript %}
+  <div class="turn {{ turn.role }}">
+    <div class="role">{{ "Assistant" if turn.role == "assistant" else "Caller" }}</div>
+    <div>{{ turn.text }}</div>
+  </div>
+  {% endfor %}
+{% else %}<p class="empty">Nothing was transcribed.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,45 @@
+[project]
+name = "call-answering-agent"
+version = "0.1.0"
+description = "AI receptionist that answers missed calls on Indian mobile numbers, triages them, and files them into a CRM."
+requires-python = ">=3.11"
+dependencies = [
+    "pipecat-ai[silero,deepgram,cartesia,anthropic,webrtc]>=0.0.105",
+    "anthropic>=1.0.0",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "jinja2>=3.1",
+    "sqlalchemy>=2.0",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+    "loguru>=0.7",
+    "phonenumbers>=8.13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.24", "ruff>=0.7"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/callagent"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+ignore = [
+    # FastAPI's Depends() in argument defaults is the documented idiom.
+    "B008",
+    # The call handler deliberately catches everything so a crashed call still
+    # gets persisted and triaged.
+    "BLE001",
+]
